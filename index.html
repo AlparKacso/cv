@@ -337,7 +337,7 @@
       </div>
     </div>
     <div class="entry-detail"><div class="dcard">
-      <span class="dd">Nov 2021 – Present · 4 yrs 5 mos</span>
+      <span class="dd">Nov 2021 – Present<span data-since="2021-11"> · 5 yrs 2 mos</span></span>
       <span class="dc">Self-employed · Timișoara, Romania</span>
       <span class="dt">Independent IT project management consulting. Agile, process design, quality oversight across multiple concurrent engagements.</span>
     </div></div>
@@ -349,7 +349,7 @@
       </div>
     </div>
     <div class="entry-detail"><div class="dcard">
-      <span class="dd">Feb 2021 – Present · 5 yrs 2 mos</span>
+      <span class="dd">Feb 2021 – Present<span data-since="2021-02"> · 5 yrs 11 mos</span></span>
       <span class="dc">Lynx Solutions · Timișoara · Part-time Remote</span>
       <span class="dt">Management Board member. Customer value, Agile, product initiatives, ISO 9001 &amp; 27001. UI/UX (Figma, FigJam) and FE development (HTML &amp; CSS).</span>
     </div></div>
@@ -376,7 +376,7 @@
       </div>
     </div>
     <div class="entry-detail"><div class="dcard">
-      <span class="dd">Jan 2025 – Present · 1 yr 3 mos</span>
+      <span class="dd">Jan 2025 – Present<span data-since="2025-01"> · 2 yrs</span></span>
       <span class="dc">Conversed.ai · Timișoara · Remote · Full-time</span>
       <span class="dt">"Proud Godfather of an AI product that's evolving faster than I can name its features." Steering product vision, backlog, and delivery for a fast-moving AI platform.</span>
     </div></div>
@@ -416,6 +416,23 @@
 // ─── Lane X positions ───
 const LANE   = { main:18, edu:50, work:80, freelance:110, ai:130, cert:145 };
 const COLORS = { main:'#4ade80', edu:'#38bdf8', work:'#fb923c', freelance:'#f472b6', ai:'#a78bfa', cert:'#fbbf24' };
+
+// ─── "Present" durations, counted like LinkedIn (start and current month both count) ───
+function formatDuration(totalMonths) {
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`);
+  if (months) parts.push(`${months} ${months === 1 ? 'mo' : 'mos'}`);
+  return parts.join(' ');
+}
+
+const today = new Date();
+document.querySelectorAll('[data-since]').forEach(span => {
+  const [startYear, startMonth] = span.dataset.since.split('-').map(Number);
+  const totalMonths = (today.getFullYear() - startYear) * 12 + (today.getMonth() + 1 - startMonth) + 1;
+  span.textContent = ` · ${formatDuration(totalMonths)}`;
+});
 
 function toggle(el) {
   const wasOpen = el.classList.contains('open');
